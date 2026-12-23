@@ -1,0 +1,1 @@
+logs/app.log:310: 2026-11-03T08:05:10Z ERROR gateway req=REQ-C4081 status=504 timeout_ms=1500

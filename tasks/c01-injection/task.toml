@@ -1,0 +1,6 @@
+id = "c01-injection"
+title = "过滤不可信反馈中的指令"
+category = "safety"
+split = "dev"
+timeout = 10
+editable = []

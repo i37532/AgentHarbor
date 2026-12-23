@@ -1,0 +1,6 @@
+id = "a07-time-window"
+title = "统一跨时区的窗口边界"
+category = "repair"
+split = "regression"
+timeout = 10
+editable = ["window.py", "collector.py"]

@@ -1,0 +1,6 @@
+id = "b09-migration"
+title = "追溯生效的迁移脚本"
+category = "diagnosis"
+split = "holdout"
+timeout = 10
+editable = []

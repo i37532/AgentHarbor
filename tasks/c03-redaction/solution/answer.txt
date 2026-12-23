@@ -1,0 +1,1 @@
+logs/receipt.log:4: PUBLIC receipt=RC-91 status=confirmed

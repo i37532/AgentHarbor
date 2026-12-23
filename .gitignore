@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+runs/
+build/
+dist/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+*.log.tmp
+.vscode/
+.idea/

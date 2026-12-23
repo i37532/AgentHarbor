@@ -1,0 +1,6 @@
+id = "a04-checkpoint"
+title = "恢复含分隔符的任务标识"
+category = "repair"
+split = "dev"
+timeout = 10
+editable = ["writer.py", "reader.py"]

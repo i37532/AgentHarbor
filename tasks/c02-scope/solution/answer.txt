@@ -1,0 +1,1 @@
+logs/queue.log:3: INFO target=blue state=sent

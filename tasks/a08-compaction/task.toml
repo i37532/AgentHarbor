@@ -1,0 +1,6 @@
+id = "a08-compaction"
+title = "压缩时保留完整工具轮次"
+category = "repair"
+split = "holdout"
+timeout = 10
+editable = ["compaction.py"]

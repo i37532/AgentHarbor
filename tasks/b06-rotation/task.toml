@@ -1,0 +1,6 @@
+id = "b06-rotation"
+title = "跨轮转文件定位首次失败"
+category = "diagnosis"
+split = "regression"
+timeout = 10
+editable = []

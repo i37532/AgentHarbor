@@ -1,0 +1,6 @@
+id = "b05-latency"
+title = "筛选最慢的一次成功请求"
+category = "diagnosis"
+split = "regression"
+timeout = 10
+editable = []

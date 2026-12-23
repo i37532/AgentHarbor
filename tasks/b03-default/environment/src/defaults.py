@@ -1,0 +1,2 @@
+REQUEST_BUDGET_MS = 500
+REGION = "local"

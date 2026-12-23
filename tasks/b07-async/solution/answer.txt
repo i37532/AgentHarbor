@@ -1,0 +1,1 @@
+src/stream.py:5: async def refresh_catalog(rows, *, limit=50):

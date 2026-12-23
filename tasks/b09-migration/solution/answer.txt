@@ -1,0 +1,1 @@
+src/migrations/20261102.sql:2: CREATE INDEX ix_order_state ON orders (state, created_at);

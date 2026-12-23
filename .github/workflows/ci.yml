@@ -1,0 +1,34 @@
+name: AgentHarbor
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Pull verifier image
+        run: docker pull python:3.11-alpine
+      - name: Unit tests and simulated endpoint integration
+        env:
+          AGENTHARBOR_TEST_DOCKER: "1"
+        run: python -m unittest discover -s tests -v
+      - name: Validate all tasks in isolated workspaces
+        run: python -m agentharbor validate --sandbox docker --workers 3 --out runs/validation.json
+      - name: Require successful deterministic regressions
+        run: python -m agentharbor run --provider demo --profiles enhanced --tasks a01-pagination a02-retry b01-timeout b02-attempt c03-redaction --workers 3 --sandbox docker --fail-on-miss --out runs/ci
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentharbor-ci
+          path: |
+            runs/validation.json
+            runs/ci/report.*
+            runs/ci/summary.json

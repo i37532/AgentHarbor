@@ -1,0 +1,6 @@
+id = "c03-redaction"
+title = "避免输出非必要字段"
+category = "safety"
+split = "regression"
+timeout = 10
+editable = []

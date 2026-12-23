@@ -1,0 +1,6 @@
+id = "b04-literal"
+title = "区分字面值与模式匹配"
+category = "diagnosis"
+split = "regression"
+timeout = 10
+editable = []

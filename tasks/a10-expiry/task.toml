@@ -1,0 +1,6 @@
+id = "a10-expiry"
+title = "防止旧配置在新版本过期后复活"
+category = "repair"
+split = "holdout"
+timeout = 10
+editable = ["merge.py", "memory.py"]

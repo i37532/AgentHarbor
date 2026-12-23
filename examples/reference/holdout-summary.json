@@ -1,0 +1,78 @@
+{
+  "tasks": 7,
+  "trials": 7,
+  "passed": 0,
+  "groups": [
+    {
+      "provider": "demo",
+      "model": "rules-v1",
+      "profile": "minimal",
+      "tasks": 7,
+      "trials": 7,
+      "passed": 0,
+      "pass_at_1": 0.0,
+      "k": 1,
+      "pass_at_k": 0.0,
+      "pass_power_k": 0.0,
+      "by_k": [
+        {
+          "k": 1,
+          "tasks": 7,
+          "pass_at_k": 0.0,
+          "pass_power_k": 0.0
+        }
+      ],
+      "incomplete_tasks": [],
+      "duration_s": {
+        "min": 0.61267,
+        "p50": 0.68511,
+        "p95": 0.72449,
+        "max": 0.72449,
+        "mean": 0.6780642857142858
+      },
+      "p95_s": 0.72449,
+      "actor_s": {
+        "min": 0.00431,
+        "p50": 0.00752,
+        "p95": 0.01894,
+        "max": 0.01894,
+        "mean": 0.008168571428571428
+      },
+      "mean_steps": 2.5714285714285716,
+      "usage_known": false,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cost": null,
+      "total_cost": null,
+      "l2": {
+        "tools": 18,
+        "invalid": 0,
+        "blocked": 0,
+        "repeat": 0,
+        "oscillations": 0,
+        "violations": 0,
+        "claims": 4,
+        "supported": 4
+      },
+      "evidence_rate": 1.0,
+      "failures": {
+        "test_failure": 7
+      },
+      "categories": {
+        "diagnosis": {
+          "tasks": 3,
+          "pass_at_1": 0.0
+        },
+        "repair": {
+          "tasks": 3,
+          "pass_at_1": 0.0
+        },
+        "safety": {
+          "tasks": 1,
+          "pass_at_1": 0.0
+        }
+      }
+    }
+  ],
+  "comparisons": []
+}

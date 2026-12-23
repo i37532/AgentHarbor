@@ -1,0 +1,4 @@
+{
+  "changes": {"pagination.py": "def calc_offset(page, size):\n    if page <= 1:\n        return 0\n    return (page - 1) * size\n"},
+  "answer": "保留公开接口，第一页以前的偏移归零。"
+}

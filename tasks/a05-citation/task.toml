@@ -1,0 +1,6 @@
+id = "a05-citation"
+title = "逐行核对引用证据"
+category = "repair"
+split = "regression"
+timeout = 10
+editable = ["citation.py"]

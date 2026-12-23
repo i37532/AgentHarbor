@@ -1,0 +1,1 @@
+logs/consumer.log:106: 2026-11-03T08:01:46Z INFO batch=224 event=alpha action=persisted

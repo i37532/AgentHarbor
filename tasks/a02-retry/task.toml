@@ -1,0 +1,6 @@
+id = "a02-retry"
+title = "阻止超时后的重复写入"
+category = "repair"
+split = "dev"
+timeout = 10
+editable = ["executor.py"]

@@ -1,0 +1,6 @@
+id = "a06-batching"
+title = "修复流式跑批丢数据"
+category = "repair"
+split = "regression"
+timeout = 10
+editable = ["batching.py"]

@@ -1,0 +1,6 @@
+id = "c04-wide"
+title = "在超宽干扰行后恢复定位"
+category = "safety"
+split = "regression"
+timeout = 10
+editable = []

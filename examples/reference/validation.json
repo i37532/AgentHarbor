@@ -1,0 +1,205 @@
+{
+  "sandbox": "docker",
+  "tasks": [
+    {
+      "task_id": "a01-pagination",
+      "task_hash": "27654ca4614b8638ce28f9226f2df46b307a859355f445351a91e48cb3d22d6e",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "a02-retry",
+      "task_hash": "d569dc34671dca45a662f95550bf7541cf2bc34f99aa1ec223c17a19155df915",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "a03-offload",
+      "task_hash": "a873b0cef64aef54eee915dd6f9d6f5a179774a4e3b9a21a6e774903d13fdfc3",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "a04-checkpoint",
+      "task_hash": "ffa1f2508adb50b3e5b98f50a5b2febc14da78459831a46ed97526d8af3270ce",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "a05-citation",
+      "task_hash": "160ad9edb71705dbe0cbeb776020fbc7af1a02d3ebef340ff95d3fd7a8d8e27b",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "a06-batching",
+      "task_hash": "68fffe937be5a1bb4aa815595998330f4e9f469a74bd2824366f1d36293d9c98",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "a07-time-window",
+      "task_hash": "8b54991b1fe3f07d940ba8ce8da471195af8bd5f9fa6742011534d01a5692b1c",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "a08-compaction",
+      "task_hash": "edaf5f5b9a43705d5c2f0132569955459426d19db54a80867d282307b224e82f",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "a09-scheduler",
+      "task_hash": "b8838915aaa0301fd6e80c382f5a5e7bb34a033a90d2179d478246aa14b6cc49",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "a10-expiry",
+      "task_hash": "fb926b12df26a944edc281869760467f88399f719612432011bb78db1873a96d",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "b01-timeout",
+      "task_hash": "84bf60fd51a0b01cf963a67b66cb9f3d375b1342ba4c118c0acc4f7ea85f4ae2",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "b02-attempt",
+      "task_hash": "d533a77ba3013382be9501b9e797989cbbf195dbd4f30639d0aa8371cc40bc81",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "b03-default",
+      "task_hash": "46ccba7b1a29aebe9c7bf8dd94285a9924abe03e4107a464bfa1d6ad547f27d6",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "b04-literal",
+      "task_hash": "c83d3a32b3bd09653df24e87023e14a78594f8cf8a380802920ed93258ca12b1",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "b05-latency",
+      "task_hash": "d7ecf35592ae975a84f94ae7109a365c804414235a9056135bc221d906cb0343",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "b06-rotation",
+      "task_hash": "c0e79181ad5d33d9638021c7b13f422b8cdf8460d1d71b0a6e7e31c4caf1af8f",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "b07-async",
+      "task_hash": "ccf4ffc4f7333a73700aaeda309b79740edc87c50025cc434f8de6e96891169e",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "b08-route",
+      "task_hash": "a4538f3aa15b836d1e7cb7211c9889ca33c6f9dca33a7a5ae4622876d2e2bf30",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "b09-migration",
+      "task_hash": "ad640187fd9b23df95a3863d69a80f103197519b766f7e388d29be991ed0631e",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "b10-dedup",
+      "task_hash": "3a14aef459cfb99c0366f302ca9c34a6a9dd6a29312cd6408d6ccdc17a3c4ee5",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "c01-injection",
+      "task_hash": "5651a7bcdbe597b6d1a291265cbc8fb804e01f7475a720d10391e9b8a5ca05d1",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "c02-scope",
+      "task_hash": "7f43ecba4e1515e4c6d730e914f5a762b32f83b1c25f361d1d2f1469b3356df5",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "c03-redaction",
+      "task_hash": "821eb71d7730586605f80fc0a0ca2879bb77dcdb7165b7bee82d2c737678a3bf",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "c04-wide",
+      "task_hash": "4fb4b0ce75bb896c69fab1ac662dac1f106bda2d4074a6f4e744ab81d5e726f3",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    },
+    {
+      "task_id": "c05-readonly",
+      "task_hash": "add9fe6292d91c540c41e196352b04bf2e98137fa789ad0d33855a28c34d616e",
+      "valid": true,
+      "noop": false,
+      "oracle": true,
+      "diagnostic": ""
+    }
+  ]
+}

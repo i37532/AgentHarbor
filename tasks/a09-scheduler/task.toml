@@ -1,0 +1,6 @@
+id = "a09-scheduler"
+title = "调度带先后依赖的评测任务"
+category = "repair"
+split = "holdout"
+timeout = 10
+editable = ["ordering.py"]

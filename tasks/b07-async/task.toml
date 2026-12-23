@@ -1,0 +1,6 @@
+id = "b07-async"
+title = "定位异步顶层入口"
+category = "diagnosis"
+split = "dev"
+timeout = 10
+editable = []

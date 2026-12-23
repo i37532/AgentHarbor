@@ -1,0 +1,1 @@
+logs/releases.log:57: 2026-11-03T08:00:57Z INFO deployer tag=reader.v2[qa] state=ready

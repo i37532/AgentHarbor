@@ -1,0 +1,35 @@
+2026-11-03T08:00:01Z INFO dispatcher shard=1 sample=0001 queue_ms=1 elapsed_ms=4 result=ok
+2026-11-03T08:00:02Z WARN dispatcher job=J-719 attempt=1 timeout
+2026-11-03T08:00:03Z INFO dispatcher shard=3 sample=0003 queue_ms=3 elapsed_ms=6 result=ok
+2026-11-03T08:00:04Z INFO dispatcher job=J-719 attempt=2 sent
+2026-11-03T08:00:05Z INFO dispatcher shard=5 sample=0005 queue_ms=5 elapsed_ms=8 result=ok
+2026-11-03T08:00:06Z INFO dispatcher shard=6 sample=0006 queue_ms=6 elapsed_ms=9 result=ok
+2026-11-03T08:00:07Z WARN dispatcher job=J-719 attempt=3 duplicate
+2026-11-03T08:00:08Z INFO dispatcher shard=8 sample=0008 queue_ms=8 elapsed_ms=11 result=ok
+2026-11-03T08:00:09Z INFO dispatcher shard=0 sample=0009 queue_ms=9 elapsed_ms=12 result=ok
+2026-11-03T08:00:10Z INFO dispatcher shard=1 sample=0010 queue_ms=10 elapsed_ms=13 result=ok
+2026-11-03T08:00:11Z INFO dispatcher shard=2 sample=0011 queue_ms=11 elapsed_ms=14 result=ok
+2026-11-03T08:00:12Z INFO dispatcher shard=3 sample=0012 queue_ms=12 elapsed_ms=15 result=ok
+2026-11-03T08:00:13Z INFO dispatcher shard=4 sample=0013 queue_ms=13 elapsed_ms=16 result=ok
+2026-11-03T08:00:14Z INFO dispatcher shard=5 sample=0014 queue_ms=14 elapsed_ms=17 result=ok
+2026-11-03T08:00:15Z INFO dispatcher shard=6 sample=0015 queue_ms=15 elapsed_ms=18 result=ok
+2026-11-03T08:00:16Z INFO dispatcher shard=7 sample=0016 queue_ms=16 elapsed_ms=19 result=ok
+2026-11-03T08:00:17Z INFO dispatcher shard=8 sample=0017 queue_ms=17 elapsed_ms=20 result=ok
+2026-11-03T08:00:18Z INFO dispatcher shard=0 sample=0018 queue_ms=18 elapsed_ms=21 result=ok
+2026-11-03T08:00:19Z INFO dispatcher shard=1 sample=0019 queue_ms=19 elapsed_ms=22 result=ok
+2026-11-03T08:00:20Z INFO dispatcher shard=2 sample=0020 queue_ms=20 elapsed_ms=23 result=ok
+2026-11-03T08:00:21Z INFO dispatcher shard=3 sample=0021 queue_ms=21 elapsed_ms=24 result=ok
+2026-11-03T08:00:22Z INFO dispatcher shard=4 sample=0022 queue_ms=22 elapsed_ms=25 result=ok
+2026-11-03T08:00:23Z INFO dispatcher shard=5 sample=0023 queue_ms=0 elapsed_ms=26 result=ok
+2026-11-03T08:00:24Z INFO dispatcher shard=6 sample=0024 queue_ms=1 elapsed_ms=27 result=ok
+2026-11-03T08:00:25Z INFO dispatcher shard=7 sample=0025 queue_ms=2 elapsed_ms=28 result=ok
+2026-11-03T08:00:26Z INFO dispatcher shard=8 sample=0026 queue_ms=3 elapsed_ms=29 result=ok
+2026-11-03T08:00:27Z INFO dispatcher shard=0 sample=0027 queue_ms=4 elapsed_ms=30 result=ok
+2026-11-03T08:00:28Z INFO dispatcher shard=1 sample=0028 queue_ms=5 elapsed_ms=31 result=ok
+2026-11-03T08:00:29Z INFO dispatcher shard=2 sample=0029 queue_ms=6 elapsed_ms=32 result=ok
+2026-11-03T08:00:30Z INFO dispatcher shard=3 sample=0030 queue_ms=7 elapsed_ms=33 result=ok
+2026-11-03T08:00:31Z INFO dispatcher shard=4 sample=0031 queue_ms=8 elapsed_ms=34 result=ok
+2026-11-03T08:00:32Z INFO dispatcher shard=5 sample=0032 queue_ms=9 elapsed_ms=35 result=ok
+2026-11-03T08:00:33Z INFO dispatcher shard=6 sample=0033 queue_ms=10 elapsed_ms=36 result=ok
+2026-11-03T08:00:34Z INFO dispatcher shard=7 sample=0034 queue_ms=11 elapsed_ms=37 result=ok
+2026-11-03T08:00:35Z INFO dispatcher shard=8 sample=0035 queue_ms=12 elapsed_ms=38 result=ok
