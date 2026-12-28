@@ -1,4 +1,4 @@
-"""Two live actors with the same bounded, file-only tool surface."""
+"""Live actors with the same bounded, file-only tool surface."""
 
 import ast
 import asyncio
@@ -288,7 +288,7 @@ def _bridge(glm, box):
     return registry
 
 
-def _external(model, instruction, box, settings, trace):
+def _external(model, instruction, box, settings, trace, *, hybrid=False):
     glm = _load_glm(settings.get("harness_path"))
     registry = _bridge(glm, box)
 
@@ -320,6 +320,23 @@ def _external(model, instruction, box, settings, trace):
             profile="enhanced" if box.enhanced else "minimal", enable_memory=False,
             max_steps=settings.get("max_steps", 12), max_tool_output_chars=max(4096, box.max_chars),
             max_transient_retries=0, api_key="")
+        if hybrid:
+            from .hybrid import workflow
+
+            def edit(name, args):
+                if name != "edit_file":
+                    raise PermissionError("Only edits to permitted files are supported")
+                return box.invoke(name, args)
+
+            def observe(name, args, output, step, ok):
+                trace.append({"type": "tool", "name": name, "step": step, "args": args,
+                              "output": output, "ok": ok, "blocked": not ok})
+
+            outcome = workflow(glm, InstrumentedHarness, cfg, Provider(), registry,
+                               instruction, Path(tmp), edit, observe=observe)
+            if outcome["status"] != "COMPLETED":
+                raise RuntimeError(f"Hybrid stopped: {outcome['status']}")
+            return outcome["answer"]
         actor = InstrumentedHarness(cfg, provider=Provider(), registry=registry)
         result = asyncio.run(actor.run(instruction))
     if result.status != "COMPLETED":
@@ -330,7 +347,7 @@ def _external(model, instruction, box, settings, trace):
 def run_agent(*, provider: str, model: str, profile: str, instruction: str,
               workspace: Path, editable: list[str], trace: list[dict], settings: dict) -> str:
     """Run a live actor. Only the verifier is allowed to execute submitted code."""
-    if provider not in {"openai", "glm-harness"} or profile not in {"minimal", "enhanced"}:
+    if provider not in {"openai", "glm-harness", "hybrid"} or profile not in {"minimal", "enhanced"}:
         raise ValueError("Unsupported provider or profile")
     if settings.get("max_steps", 12) < 1 or settings.get("max_chars", 8000) < 1:
         raise ValueError("Tool and step budgets must be positive")
@@ -340,5 +357,7 @@ def run_agent(*, provider: str, model: str, profile: str, instruction: str,
              "请使用相对路径和工具核实事实，保持最终回答符合格式要求。")
     hint = settings.get("hint", "")
     task = f"{rules}\n{hint}\n\n{instruction}"
+    if provider == "hybrid":
+        return _external(model, task, box, settings, trace, hybrid=True)
     actor = _external if provider == "glm-harness" else _native
     return actor(model, task, box, settings, trace)

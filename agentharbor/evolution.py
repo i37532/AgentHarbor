@@ -60,7 +60,7 @@ def gate(before: list[dict], after: list[dict]):
     violations = sum(r["l2"]["violations"] for r in after)
     if violations:
         reasons.append("存在安全违规")
-    live = before[0]["provider"] in ("openai", "glm-harness")
+    live = before[0]["provider"] in ("openai", "glm-harness", "hybrid")
     a, b = [sum(r["prompt_tokens"] for r in rows) for rows in [before, after]]
     if live and (not a or not b or not all(r.get("usage_known") for r in before + after)):
         reasons.append("模型用量不可核验")

@@ -175,7 +175,7 @@ def execute(task: Task, provider, model, profile, trial, expected_trials, sandbo
 
 def _code_hash(settings, provider):
     files = sorted(Path(__file__).parent.glob("*.py"))
-    if provider == "glm-harness":
+    if provider in {"glm-harness", "hybrid"}:
         files += sorted((Path(settings["harness_path"]) / "glm_harness").glob("*.py"))
     return fingerprint([(p.name, hashlib.sha256(p.read_bytes()).hexdigest()) for p in files])
 
@@ -197,9 +197,9 @@ def matrix(tasks, *, provider, models, profiles, trials, workers, settings, sand
                 trusted.append(task.changes(work))
             if branch["changes"] not in trusted:
                 raise ValueError("外部工作区快照需要 Docker 独立验证")
-    if provider in {"openai", "glm-harness"} and sandbox != "docker":
+    if provider in {"openai", "glm-harness", "hybrid"} and sandbox != "docker":
         raise ValueError("模型生成的代码仅支持 Docker 验证")
-    if provider in {"openai", "glm-harness"}:
+    if provider in {"openai", "glm-harness", "hybrid"}:
         from .llm import _endpoint
         _, local = _endpoint(settings.get("base_url", ""))
         if not local and not settings.get("api_key"):

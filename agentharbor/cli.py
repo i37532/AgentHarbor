@@ -38,7 +38,7 @@ def _backend(parser):
 
 def _runtime(p, mode):
     _backend(p)
-    p.add_argument("--provider", choices=["demo", "openai", "glm-harness"], default="demo")
+    p.add_argument("--provider", choices=["demo", "openai", "glm-harness", "hybrid"], default="demo")
     p.add_argument("--models", nargs="+", help="真实 provider 必填，空格分隔")
     p.add_argument("--profiles", nargs="+", choices=["minimal", "enhanced"],
                    default=["minimal", "enhanced"] if mode == "run" else ["minimal"])

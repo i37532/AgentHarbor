@@ -8,12 +8,19 @@
 
 当前版本包含 25 个自建合成任务、两套工具配置、独立 Docker 验证、批量调度、试验续跑、事件分叉、质量门禁和可选模型裁判。任务设计借鉴了 [Harbor](https://docs.harborframework.com/) 的工作区与验证器分离思路。项目有自己的任务契约与命令行，不兼容上游的全部任务格式。
 
+## 真实模型实验
+
+用 [GLM-Harness v0.2](https://github.com/i37532/glm-agent-harness) 在同一批 25 道合成题上比较四种配置，每个模型每组各跑 3 轮。DeepSeek Flash 基础组通过 66/75，增强组通过 75/75。GLM-4.7-FlashX 两组分别通过 42/75 和 50/75。
+
+[实验设计与结果](docs/benchmarks.md) · [双模型消融](examples/experiments/profiles.csv) · [四框架对比](examples/experiments/frameworks.csv) · [故障恢复](examples/experiments/write-recovery.csv)
+
 ## 快速上手
 
-**这台 Windows 电脑**可直接双击 [demo.cmd](demo.cmd)。它使用内置可信任务，在本地执行一次离线对照并打开 HTML 报告。无需密钥。若只想看结果，可在浏览器中打开 [examples/reference/report.html](examples/reference/report.html)。
+Windows 下可双击 [demo.cmd](demo.cmd) 运行离线对照并打开 HTML 报告。无需密钥。若只想看结果，可在克隆后用浏览器打开 [examples/reference/report.html](examples/reference/report.html)。
 
 ```powershell
-Set-Location D:\project\AgentHarbor
+git clone https://github.com/i37532/AgentHarbor.git
+Set-Location AgentHarbor
 $py = ".\.venv\Scripts\python.exe"
 & $py -m agentharbor list
 & $py -m agentharbor run --sandbox local --tasks a01-pagination b01-timeout b02-attempt --out runs/first
@@ -22,17 +29,20 @@ Start-Process .\runs\first\report.html
 
 新机器需 Python 3.11+。在项目根目录执行 `python -m venv .venv`，然后使用该环境中的 Python。核心运行器只用标准库。可选执行 `python -m pip install -e ".[glm]"`，得到 `agentharbor` 命令和外部 GLM-Harness 所需的 Pydantic。推荐在源码目录以可编辑模式使用，任务包与主仓库一起分发。Linux/macOS 上解释器路径为 `.venv/bin/python`。
 
-**三种运行方式**
+**四种运行方式**
 
 | provider | 输入来源 | 用途 |
 |---|---|---|
 | `demo`（默认） | 有限的手写规则，不联网 | 验证评测器、熟悉报告、复现失败 |
 | `openai` | 支持工具调用的 Chat Completions 模型 | 用内置智能体比较工具、提示和上下文策略 |
 | `glm-harness` | 本地 GLM-Harness 0.2 + 兼容模型端点 | 复用主循环，限制工具范围，独立验收真实交付 |
+| `hybrid` | LangGraph + GLM-Harness + SQLite | 在图中分离模型决策和写入，通过检查点与操作记录恢复任务 |
 
 `minimal` 和 `enhanced` 表示本项目的配置组合。真实模式下，前者读取文件并按需编辑，后者增加检索、AST 导航与额外上下文控制。两者均无任意 Shell 工具。离线模式的两套策略为教学用固定规则，详情见 [demo.py](agentharbor/demo.py)。**离线通过率不能衡量任何模型的编程能力。**
 
 ## 跑一轮完整实验
+
+使用 `--provider hybrid` 可组合 LangGraph 和 GLM-Harness。依赖安装、命令行用法、审批与写入恢复的边界见 [Hybrid 运行说明](docs/hybrid.md)。
 
 默认验证器使用 Docker。第一次需要启动 Linux 容器引擎并准备 Python 镜像。下列命令使用 PowerShell，假定已设置上文的 `$py`。
 
